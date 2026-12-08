@@ -1,6 +1,5 @@
 {
   "enabledPlugins": {
-    "ux@dev-plugins": true,
     "typescript-lsp@claude-plugins-official": false
   },
   "sandbox": {
@@ -19,7 +18,6 @@
       "Bash(bun install:*)",
       "Bash(bunx vitest run *)"
     ],
-    "ask": ["Bash(git push *)"],
     "deny": ["Read(**/.env)", "Read(**/.env.*)", "Read(**/*.pem)"]
   },
   "hooks": {
