@@ -18,11 +18,7 @@
       "Bash(bun install:*)",
       "Bash(bunx vitest run *)"
     ],
-    "deny": [
-      "Read(**/.env)",
-      "Read(**/.env.*)",
-      "Read(**/*.pem)"
-    ]
+    "deny": ["Read(**/.env)", "Read(**/.env.*)", "Read(**/*.pem)"]
   },
   "hooks": {
     "PostToolUse": [
