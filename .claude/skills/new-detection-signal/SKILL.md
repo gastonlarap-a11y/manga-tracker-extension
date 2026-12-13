@@ -11,7 +11,7 @@ existing signals already have (`seriesLinkTitle` in `page-signals.ts` is the bes
 
 1. **Reproduce first.** Fetch the failing page and confirm what the DOM actually carries
    (`og:title`, `<h1>`, breadcrumbs, JSON-LD, anchors back to the series page). Never design
-   the signal from what the site *should* expose.
+   the signal from what the site _should_ expose.
 
 2. **Collect it** in `utils/detection/page-signals.ts`: one new field on the `PageSignals`
    interface plus its extraction in `collectPageSignals`. Extraction helpers stay private to

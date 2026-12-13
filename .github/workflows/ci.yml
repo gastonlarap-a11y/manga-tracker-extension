@@ -30,7 +30,7 @@ jobs:
       # what CI proves is what ships rather than whatever is newest today.
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.2
+          bun-version: 1.4.5
 
       # Vitest runs on Node, and Vitest 5 needs 22.12 or later: pinned rather
       # than left to whatever the runner image has.

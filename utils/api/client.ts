@@ -17,8 +17,7 @@ import type {
 // that knows how to find it.
 
 export type ApiResult<T> =
-  | { ok: true; data: T }
-  | { ok: false; error: string; status?: number };
+  { ok: true; data: T } | { ok: false; error: string; status?: number };
 
 /**
  * How long a request to the backend may take. Unbounded, a backend that

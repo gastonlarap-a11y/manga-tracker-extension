@@ -32,10 +32,10 @@ Download the latest installer:
 
 **→ <https://github.com/gastonlarap-a11y/manga-tracker-desktop/releases/latest>**
 
-| System | File | First run |
-|---|---|---|
+| System                                  | File                                   | First run                                                                                                                                                                                   |
+| --------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **macOS** (Apple Silicon — M1 or newer) | `Manga-Tracker-macOS-AppleSilicon.dmg` | Open the disk image, drag **Manga Tracker** onto **Applications**. macOS will say it cannot verify the developer: System Settings → Privacy & Security → **Open Anyway**. Once per machine. |
-| **Windows 10/11** (64-bit) | `Manga-Tracker-Windows-Setup.exe` | Run it. SmartScreen will say the same: **More info** → **Run anyway**. |
+| **Windows 10/11** (64-bit)              | `Manga-Tracker-Windows-Setup.exe`      | Run it. SmartScreen will say the same: **More info** → **Run anyway**.                                                                                                                      |
 
 The app is not signed with a paid certificate — those are billed yearly and this is a personal
 project. Intel Macs are not built; the database driver is per architecture and only Apple
@@ -56,25 +56,25 @@ When the window shows the library (empty on a new install), the backend is up.
 ## 3. Put the extension in the browser
 
 **From the Chrome Web Store** — open the app's gear icon ⚙ and press **Instalar en Chrome**
-(*Install in Chrome*). It opens the listing in that specific browser, not the default one.
+(_Install in Chrome_). It opens the listing in that specific browser, not the default one.
 
 That is the normal way, and the one to use. Everything below is for running a copy of your
 own — a development build, or a version the store has not published yet. The app already
 carries a copy, so there is nothing to clone or build:
 
-1. Gear icon ⚙ → **Cargar una copia local en vez de la publicada** (*Load a local copy instead
-   of the published one*) → **mostrar en el Finder** (*show in Finder* / Explorer). A folder
+1. Gear icon ⚙ → **Cargar una copia local en vez de la publicada** (_Load a local copy instead
+   of the published one_) → **mostrar en el Finder** (_show in Finder_ / Explorer). A folder
    opens.
 2. In the browser, go to `chrome://extensions` (Brave: `brave://extensions`, Edge:
    `edge://extensions`).
 3. Turn on **Developer mode** and press **Load unpacked**, choosing that folder.
 
-> The path the app shows is computed on the machine it is running on, so it is *your* folder,
+> The path the app shows is computed on the machine it is running on, so it is _your_ folder,
 > not anyone else's.
 
 ## 4. Check they found each other
 
-Open the extension popup. It should say **Conectado** (*connected*) in green.
+Open the extension popup. It should say **Conectado** (_connected_) in green.
 
 If it says `Sin conexión`, the backend is not answering — go back to step 2. The extension
 looks for it on ports 5150-5159, so it keeps working when an installer had to pick a different
@@ -87,16 +87,16 @@ A site is only ever tracked because you asked for it. The extension ships with a
 
 1. Open a manga site. A good one to test with is **<https://mangadex.org>** — pick any series
    and open a chapter.
-2. With the chapter open, open the popup and press **Trackear este sitio** (*track this site*).
+2. With the chapter open, open the popup and press **Trackear este sitio** (_track this site_).
    The browser will ask for permission for that one site. This is the only moment the
    extension gains access to it, and it is revocable from `chrome://extensions`.
 3. Reload the chapter, or open the next one. The popup now reports what it saw:
-   *"Detectado: Nombre de la serie — Cap. 107 (90 %) — guardado"*.
+   _"Detectado: Nombre de la serie — Cap. 107 (90 %) — guardado"_.
 4. Open the app's window again — the series is in the library, with its chapter. Clicking it
    shows the reading history.
 
-If a site's layout is unusual and detection misses, press **Calibrar detección** (*calibrate
-detection*) and click first the title and then the chapter number on the page. The extension
+If a site's layout is unusual and detection misses, press **Calibrar detección** (_calibrate
+detection_) and click first the title and then the chapter number on the page. The extension
 learns that site's selectors and detects it from then on.
 
 ## What it does and does not do
@@ -109,7 +109,7 @@ learns that site's selectors and detects it from then on.
   Access to any manga site is requested at runtime, per site, by you.
 - A reading made while the app is not answering is kept in the browser and delivered when it
   is back; the popup says how many are waiting.
-- Nothing is uploaded anywhere unless *you* configure a database of your own in the app, which
+- Nothing is uploaded anywhere unless _you_ configure a database of your own in the app, which
   is off by default.
 
 Full statement: [PRIVACY.md](PRIVACY.md).
@@ -121,12 +121,12 @@ Full statement: [PRIVACY.md](PRIVACY.md).
 Four repositories, and the installer above bundles the first three so a person testing it never
 touches them.
 
-| Repository | What it is | Needed to test? |
-|---|---|---|
-| [manga-tracker-desktop](https://github.com/gastonlarap-a11y/manga-tracker-desktop) | The installer and the window. Carries the other three inside it | **Yes — this is the download** |
-| [manga-tracker-api](https://github.com/gastonlarap-a11y/manga-tracker-api) | The server and the library (Bun + Hono + SQLite) | Bundled |
-| [manga-tracker-dashboard](https://github.com/gastonlarap-a11y/manga-tracker-dashboard) | The library UI, served by the API | Bundled |
-| manga-tracker-extension (this one) | The browser half | Bundled, and on the Web Store |
+| Repository                                                                             | What it is                                                      | Needed to test?                |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------ |
+| [manga-tracker-desktop](https://github.com/gastonlarap-a11y/manga-tracker-desktop)     | The installer and the window. Carries the other three inside it | **Yes — this is the download** |
+| [manga-tracker-api](https://github.com/gastonlarap-a11y/manga-tracker-api)             | The server and the library (Bun + Hono + SQLite)                | Bundled                        |
+| [manga-tracker-dashboard](https://github.com/gastonlarap-a11y/manga-tracker-dashboard) | The library UI, served by the API                               | Bundled                        |
+| manga-tracker-extension (this one)                                                     | The browser half                                                | Bundled, and on the Web Store  |
 
 ## Running it from source instead
 
@@ -187,24 +187,24 @@ bun install   # also runs `wxt prepare` (generates .wxt/ types)
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `bun run dev` | Dev mode with HMR; outputs to `.output/chrome-mv3-dev/` |
-| `bun run build` | Production build into `.output/chrome-mv3/` |
-| `bun run zip` | Production build packed as a zip (keeps `manifest.key`, so the id stays the local one) |
-| `bun run zip:store` | Zip for the Chrome Web Store: same build **without** `manifest.key`, which the store rejects on a first upload. See [`docs/CHROME-WEB-STORE.md`](docs/CHROME-WEB-STORE.md) |
-| `bun run test` | Run the test suite (vitest + WXT fake-browser) |
-| `bun run lint` | Lint and check formatting with Biome |
-| `bun run format` | Fix lint issues and format with Biome |
-| `bun run typecheck` | Type-check with `tsc --noEmit` |
-| `bun run install:local` | Build, then sync it into the stable install directory the browser loads |
-| `bun run dev:firefox` / `build:firefox` / `zip:firefox` | Same three, targeting Firefox (`-b firefox`) |
+| Command                                                 | What it does                                                                                                                                                               |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run dev`                                           | Dev mode with HMR; outputs to `.output/chrome-mv3-dev/`                                                                                                                    |
+| `bun run build`                                         | Production build into `.output/chrome-mv3/`                                                                                                                                |
+| `bun run zip`                                           | Production build packed as a zip (keeps `manifest.key`, so the id stays the local one)                                                                                     |
+| `bun run zip:store`                                     | Zip for the Chrome Web Store: same build **without** `manifest.key`, which the store rejects on a first upload. See [`docs/CHROME-WEB-STORE.md`](docs/CHROME-WEB-STORE.md) |
+| `bun run test`                                          | Run the test suite (vitest + WXT fake-browser)                                                                                                                             |
+| `bun run lint`                                          | Lint and check formatting with Biome                                                                                                                                       |
+| `bun run format`                                        | Fix lint issues and format with Biome                                                                                                                                      |
+| `bun run typecheck`                                     | Type-check with `tsc --noEmit`                                                                                                                                             |
+| `bun run install:local`                                 | Build, then sync it into the stable install directory the browser loads                                                                                                    |
+| `bun run dev:firefox` / `build:firefox` / `zip:firefox` | Same three, targeting Firefox (`-b firefox`)                                                                                                                               |
 
 ## Loading the extension (unpacked)
 
 **Never load unpacked straight from `.output/`.** WXT wipes that directory (`rm -rf` +
 recreate) at the start of every `wxt build` and every `wxt dev` startup, and there is no flag
-to disable it. Chromium tracks unpacked extensions *by path* and does not watch their contents,
+to disable it. Chromium tracks unpacked extensions _by path_ and does not watch their contents,
 so a build that lands while the browser reads that path makes it drop the extension — it
 disappears from the list and has to be loaded again by hand.
 

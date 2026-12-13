@@ -27,8 +27,7 @@ export type PickRejection =
   | "same-as-title";
 
 export type PickResult =
-  | { ok: true; pick: CalibrationPick }
-  | { ok: false; reason: PickRejection };
+  { ok: true; pick: CalibrationPick } | { ok: false; reason: PickRejection };
 
 /**
  * Past this, the element is a section of the page rather than a title or a

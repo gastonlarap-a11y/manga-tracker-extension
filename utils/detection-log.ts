@@ -21,8 +21,7 @@ export type DeliveryStatus =
 // Outcome of the cover byte-heal chain (in-page fetch → pixel capture), so
 // the popup can say why a cover is still missing instead of failing silently.
 export type CoverHealStatus =
-  | { status: "healed" }
-  | { status: "failed"; error: string };
+  { status: "healed" } | { status: "failed"; error: string };
 
 /** What a page offered beyond the verdict (utils/detection/detect.ts). */
 export interface PageFacts {

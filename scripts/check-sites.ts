@@ -99,8 +99,7 @@ async function loadContext(): Promise<{
 }
 
 type Fetched =
-  | { ok: true; html: string; url: string }
-  | { ok: false; reason: string };
+  { ok: true; html: string; url: string } | { ok: false; reason: string };
 
 async function fetchPage(url: string): Promise<Fetched> {
   let response: Response;

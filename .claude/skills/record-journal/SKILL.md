@@ -10,8 +10,8 @@ reader how and why each piece was built, in chronological steps.
 
 1. Find the last `## N. Paso N — …` section and continue the numbering. Sub-events of an
    existing step use letter subsections (`### 11a. …`) instead of a new step.
-2. Title format: `## N. Paso N — <what happened, plain Spanish> (commit \`<hash>\`)` —
-   use the short hash of the feature/fix commit being recorded (from `git log`), not the
+2. Title format: `## N. Paso N — <what happened, plain Spanish> (commit \`<hash>\`)`—
+   use the short hash of the feature/fix commit being recorded (from`git log`), not the
    docs commit itself.
 3. Body structure, in Spanish (code identifiers and paths stay in English):
    - the problem or need that triggered the work, before the solution;

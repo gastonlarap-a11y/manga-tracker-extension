@@ -7,6 +7,7 @@ paths:
   - "entrypoints/detector.content.ts"
   - "scripts/check-sites.ts"
 ---
+
 <!-- origin: 2026-12-02 — moved verbatim from AGENTS.md (each bullet records a failure already hit)
      review-by: 2027-06-01 — re-test with the rule removed; retire if not needed -->
 
@@ -28,7 +29,7 @@ paths:
   away would stop every site at once. Everything remote is data the compiled code interprets,
   never code: MV3 forbids it and the Web Store reviews for it.
 - **Precedence on a page: calibration > the site's curated selectors > its theme > the
-  generic heuristic.** A theme or rule only *hints* (`PageHints`): a heading, a series link,
+  generic heuristic.** A theme or rule only _hints_ (`PageHints`): a heading, a series link,
   a reader marker; the heuristic still decides. The chapter and the name may come from
   different places: a hinted series link names the manga (a chapter heading abbreviates it on
   some sites), and a heading that is the chapter alone ("Capitulo 48", Madara) gives the
@@ -49,7 +50,7 @@ paths:
   page's own anchor (`seriesUrlFrom`), then the chapter path (`seriesUrlFromChapterPath`).**
   A rule matched through an alias reads the URL as if it were on the rule's domain, so a site
   moving does not split its series into a card per domain.
-  A rule that *composes* an identity rather than finding one carries `navigable: false`, and
+  A rule that _composes_ an identity rather than finding one carries `navigable: false`, and
   that URL is kept away from the cover hunt: it fetches the series page, and asking a site for
   an address it never published reads as "this manga has no cover". The anchor alone
   found almost nothing — measured, 1045 of 1047 stored events carried no series key — and
