@@ -173,7 +173,7 @@ openssl rsa -in extension-key.pem -pubout -outform DER | base64
   - `storage`: almacenamiento de la extensión.
 - `manifest.host_permissions: ["http://localhost/*"]` — el ÚNICO host fijo es el backend
   local. Sin esto, el `fetch` del service worker al backend fallaría. **Sin puerto a
-  propósito**: un match pattern sin puerto coincide con *todos* los puertos, que es lo que
+  propósito**: un match pattern sin puerto coincide con _todos_ los puertos, que es lo que
   necesita el descubrimiento (paso 4) — una copia instalada escucha donde haya lugar. Sigue
   siendo sólo localhost: no concede absolutamente nada en internet.
 - `manifest.optional_host_permissions: ["https://*/*", "http://*/*"]` — los sitios de
@@ -211,7 +211,7 @@ lado de la extensión.
 
 - La URL base **ya no es una constante**: la resuelve `utils/api/discovery.ts`. Serlo valía
   mientras el puerto se elegía una vez y se anotaba; una copia instalada escucha en el puerto
-  que estuviera libre en esa máquina, así que hay que *buscar* el backend en vez de suponerlo.
+  que estuviera libre en esa máquina, así que hay que _buscar_ el backend en vez de suponerlo.
   La búsqueda está acotada por un contrato con el instalador — **puertos 5150-5159** — y un
   candidato sólo cuenta si `GET /health` responde `service: "manga-tracker-api"`. Sin ese
   nombre, cualquier otra cosa que devuelva 200 en un puerto de loopback podría terminar
@@ -551,8 +551,8 @@ seguía funcionando.
 2. La URL (`/leer/<slug>_1750256573107-36_01`) no matchea ningún patrón de capítulo →
    la detección moría en `no-chapter-in-url` sin mirar nada más.
 3. Descargando el **bundle JS del sitio** y grepeándolo se encontró la plantilla:
-   `document.title = \`${name} Capitulo ${chapter} manhwa - ManhwaWeb\`` — el capítulo
-   SOLO existe en `document.title`, y recién cuando la SPA termina de cargar datos.
+   `document.title = \`${name} Capitulo ${chapter} manhwa - ManhwaWeb\``— el capítulo
+   SOLO existe en`document.title`, y recién cuando la SPA termina de cargar datos.
 4. Tres bloqueos encadenados: el gate de URL lo descartaba; aunque pasara, document-title
    solo daba 0.45+0.20 = 0.65 < 0.7; y el título correcto podía llegar DESPUÉS de los
    2 s del detector.

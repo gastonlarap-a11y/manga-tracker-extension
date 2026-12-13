@@ -7,6 +7,7 @@ Sibling repo: `../manga-tracker-api` (its PLAN.md is the roadmap for both repos)
 Full directory map: [docs/LAYOUT.md](docs/LAYOUT.md).
 
 ## Non-obvious locations
+
 - `utils/detection/` — the pure detection pipeline (`detect.ts` → `readPage`).
 - `utils/api/types.ts` — backend contract types, duplicated by hand.
 - `utils/popup-model.ts` — every sentence the popup says, as plain functions.
@@ -14,6 +15,7 @@ Full directory map: [docs/LAYOUT.md](docs/LAYOUT.md).
   A stable unpacked copy is installed with `bun run install:local` (`scripts/install-local.ts`).
 
 ## Commands
+
 - Test: `bun run test` (vitest, not `bun test`) · Single test: `bunx vitest run <file>`
 - Lint: `bun run lint` · Format: `bun run format` · Typecheck: `bun run typecheck`
 - Dev: `bun run dev` (HMR into `.output/chrome-mv3-dev/`) · Build: `bun run build`
@@ -28,15 +30,17 @@ Full directory map: [docs/LAYOUT.md](docs/LAYOUT.md).
 > `typescript-lsp@claude-plugins-official` stays disabled in `.claude/settings.json`.
 
 ## Area rules — read before touching these paths
+
 Claude Code loads them automatically; other agents read the file first.
 
-| Touching | Read |
-|---|---|
-| `utils/detection/**`, `detector.content.ts`, `detection-selectors`, `site-rules`, `remote-config` | `.claude/rules/detection.md` |
-| `entrypoints/calibration.content/**`, `utils/calibration.ts`, `wxt.config.ts` | `.claude/rules/calibration.md` |
+| Touching                                                                                              | Read                                  |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `utils/detection/**`, `detector.content.ts`, `detection-selectors`, `site-rules`, `remote-config`     | `.claude/rules/detection.md`          |
+| `entrypoints/calibration.content/**`, `utils/calibration.ts`, `wxt.config.ts`                         | `.claude/rules/calibration.md`        |
 | `background.ts`, `utils/api/**`, `outbox`, `message-handler`, `reading-gate`, covers, `wxt.config.ts` | `.claude/rules/background-backend.md` |
 
 ## Rules
+
 - **Contract duplication**: `utils/api/types.ts` mirrors the API's Zod schemas by hand.
   A contract change in `manga-tracker-api` updates this file in the same commit.
 - The background service worker is the only piece that does `fetch()` to the backend;
@@ -62,6 +66,7 @@ Claude Code loads them automatically; other agents read the file first.
 - Never edit `.wxt/**` or `.output/**`; never commit `.env*` or `*.pem`.
 
 ## Architecture
+
 - `utils/detection/*` is pure (no `browser.*`, no `#imports`) — that is what makes the
   pipeline testable; effects live in `background.ts` / `message-handler.ts`.
 - Cover resolution degrades level by level (`og:image` → hunt over the page → byte fetch in
@@ -69,6 +74,7 @@ Claude Code loads them automatically; other agents read the file first.
   carries on unaffected.
 
 ## Engineering standards
+
 - Every feature ships with its tests (vitest; fake-browser via `wxt/testing/fake-browser`
   for `browser.*` APIs). Run `bun run lint` + `bun run typecheck` + `bun run test` before
   declaring work done; report real results.

@@ -1,6 +1,6 @@
 # Publicar la extensión en la Chrome Web Store
 
-Guía para subir **Manga Tracker** como extensión **no listada** (*unlisted*), que es como se la
+Guía para subir **Manga Tracker** como extensión **no listada** (_unlisted_), que es como se la
 vas a pasar a tus amigos: no aparece en búsquedas ni en el catálogo, pero cualquiera con el
 enlace la instala con un clic desde Chrome, Brave, Edge, Opera o Vivaldi.
 
@@ -11,12 +11,12 @@ que devolver cuando termines.
 
 ## 0. Lo que cuesta y lo que cubre
 
-| | |
-|---|---|
-| Costo | **5 USD, una sola vez** |
-| Alcance | La **cuenta**, no la extensión: podés publicar hasta **20 items** con ese pago |
-| Ya lo tenés | Sí — tu cuenta de desarrollador está creada |
-| Revisión | Una extensión *unlisted* pasa **la misma revisión** que una pública |
+|             |                                                                                |
+| ----------- | ------------------------------------------------------------------------------ |
+| Costo       | **5 USD, una sola vez**                                                        |
+| Alcance     | La **cuenta**, no la extensión: podés publicar hasta **20 items** con ese pago |
+| Ya lo tenés | Sí — tu cuenta de desarrollador está creada                                    |
+| Revisión    | Una extensión _unlisted_ pasa **la misma revisión** que una pública            |
 
 Fuente: [Register your developer account](https://developer.chrome.com/docs/webstore/register)
 y [Prepare to publish: set up distribution](https://developer.chrome.com/docs/webstore/cws-dashboard-distribution).
@@ -37,7 +37,7 @@ Queda en `.output/manga-tracker-extension-<versión>-chrome.zip` (~150 KB).
 > es algo que hacés una vez y desde el Mac.
 
 **Por qué un script aparte y no el `zip` de siempre:** la tienda **rechaza** una primera subida
-cuyo manifest declare `key` — el error es literalmente *"key field not allowed in manifest"*. Ese
+cuyo manifest declare `key` — el error es literalmente _"key field not allowed in manifest"_. Ese
 `key` es lo que le da a la extensión cargada a mano su id fijo
 (`cfjiinlnepkmlaafdclmlpjbmpofplop`), así que no se puede borrar del repo: `zip:store` lo saca
 sólo del paquete de tienda, y el build local lo conserva.
@@ -81,7 +81,7 @@ unzip -p .output/manga-tracker-extension-*-chrome.zip manifest.json | grep -c '"
 
 1. Entrá al [Developer Dashboard](https://chrome.google.com/webstore/devconsole).
 2. **Add new item** → arrastrá el `.zip`.
-3. Cuando termine de procesarlo, te deja en la ficha (*Store listing*).
+3. Cuando termine de procesarlo, te deja en la ficha (_Store listing_).
 
 ---
 
@@ -93,7 +93,7 @@ unzip -p .output/manga-tracker-extension-*-chrome.zip manifest.json | grep -c '"
 Manga Tracker
 ```
 
-### Resumen (*summary*, máximo 132 caracteres — este usa 115)
+### Resumen (_summary_, máximo 132 caracteres — este usa 115)
 
 ```
 Registra qué manga y qué capítulo estás leyendo y lo guarda en tu propia computadora. Sin cuentas y sin servidores.
@@ -163,11 +163,11 @@ Español (Latinoamérica).
 
 Los tres son opcionales; dos valen la pena.
 
-| Campo | Qué poner |
-|---|---|
-| URL oficial | **Ninguna.** Exige verificar la propiedad del dominio en Google Search Console, y `github.com` no es tuyo. Sólo agrega una insignia de editor verificado — no justifica registrar un dominio. |
-| URL de la página principal | `https://github.com/gastonlarap-a11y/manga-tracker-extension` |
-| URL de asistencia | `https://github.com/gastonlarap-a11y/manga-tracker-extension/issues` |
+| Campo                      | Qué poner                                                                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| URL oficial                | **Ninguna.** Exige verificar la propiedad del dominio en Google Search Console, y `github.com` no es tuyo. Sólo agrega una insignia de editor verificado — no justifica registrar un dominio. |
+| URL de la página principal | `https://github.com/gastonlarap-a11y/manga-tracker-extension`                                                                                                                                 |
+| URL de asistencia          | `https://github.com/gastonlarap-a11y/manga-tracker-extension/issues`                                                                                                                          |
 
 Las dos últimas no son trámite: la ficha afirma que la extensión no manda datos y que es
 código abierto, y el enlace al repositorio es la prueba — para el revisor tanto como para
@@ -178,12 +178,12 @@ responder, en vez de a una reseña de una estrella que no se puede contestar.
 
 ## 4. Imágenes
 
-| Recurso | Medida | ¿Obligatorio? |
-|---|---|---|
-| Ícono de tienda | 128×128 PNG | Sí — subí `public/icon/128.png` tal cual |
-| Captura de pantalla | **1280×800** (o 640×400) PNG, sin bordes redondeados ni márgenes | **Sí, al menos una** |
-| Small promo tile | 440×280 | No, y para *unlisted* no sirve de nada |
-| Marquee | 1400×560 | No |
+| Recurso             | Medida                                                           | ¿Obligatorio?                            |
+| ------------------- | ---------------------------------------------------------------- | ---------------------------------------- |
+| Ícono de tienda     | 128×128 PNG                                                      | Sí — subí `public/icon/128.png` tal cual |
+| Captura de pantalla | **1280×800** (o 640×400) PNG, sin bordes redondeados ni márgenes | **Sí, al menos una**                     |
+| Small promo tile    | 440×280                                                          | No, y para _unlisted_ no sirve de nada   |
+| Marquee             | 1400×560                                                         | No                                       |
 
 ### El ícono
 
@@ -268,7 +268,7 @@ https://github.com/gastonlarap-a11y/manga-tracker-extension/blob/main/PRIVACY.md
 
 Ese archivo ya está en el repo. Tiene que ser **público** para que Google lo pueda leer.
 
-### Propósito único (*single purpose*)
+### Propósito único (_single purpose_)
 
 ```
 Manga Tracker records which manga chapter the user is reading on sites the user has
@@ -281,6 +281,7 @@ computer.
 Copiá cada una en su campo. Están en inglés a propósito: las lee un revisor de Google.
 
 **`storage`** (texto ampliado en 0.2.0; el permiso es el mismo)
+
 ```
 Stores, locally in the browser: the port the companion application on the user's own
 computer listens on, a cache of the per-site parsing rules and detection settings that
@@ -291,6 +292,7 @@ anywhere else.
 ```
 
 **`alarms`** (desde 0.1.3)
+
 ```
 Retries delivering readings that could not reach the companion application on the
 user's own computer, for example while it restarts after an update. The alarm exists
@@ -299,12 +301,14 @@ they are delivered.
 ```
 
 **`activeTab`**
+
 ```
 Reads the title and chapter markers of the tab the user is currently reading, in order to
 identify the manga and chapter. Only used on sites the user has explicitly enabled.
 ```
 
 **`scripting`**
+
 ```
 Injects the detection content script into the sites the user has enabled tracking for, and
 the two-click calibration overlay when the user chooses to calibrate a site manually.
@@ -312,6 +316,7 @@ the two-click calibration overlay when the user chooses to calibrate a site manu
 
 **`host_permissions` — `http://localhost:5150/*` a `http://localhost:5159/*`** (desde 0.1.4;
 antes era `http://localhost/*`)
+
 ```
 Readings are sent only to the companion application running on the same machine, over the
 loopback interface. Its installer picks whichever of ports 5150-5159 is free, so the
@@ -320,6 +325,7 @@ to any remote server.
 ```
 
 **Permisos opcionales — `https://*/*` y `http://*/*`**
+
 ```
 Requested at runtime, one site at a time, only when the user turns on tracking for that
 site. They are declared as optional_host_permissions precisely so that no broad access is
@@ -335,12 +341,13 @@ salud, financiera, autenticación, comunicaciones personales, ubicación, histor
 actividad del usuario, contenido del sitio web).
 
 > Ojo con "contenido del sitio web": la extensión **lee** el título y el capítulo de la página,
-> pero *recolectar* en el vocabulario de la tienda significa **transmitir fuera del dispositivo
+> pero _recolectar_ en el vocabulario de la tienda significa **transmitir fuera del dispositivo
 > del usuario**, y acá nada sale de la máquina. Si preferís pecar de prudente, marcá "Website
 > content" y explicá en la descripción que sólo va a localhost — el resultado suele ser una
 > revisión más lenta pero igual de aprobable.
 
 Y las tres casillas del final:
+
 - ✅ No vendo ni transfiero los datos a terceros, salvo en los casos aprobados.
 - ✅ No uso ni transfiero los datos para fines ajenos a la funcionalidad principal.
 - ✅ No uso ni transfiero los datos para determinar solvencia ni para préstamos.
@@ -352,7 +359,7 @@ Y las tres casillas del final:
 En **Distribution**:
 
 - **Visibility** → **Unlisted**.
-- **Distribution** → *All regions* (no cambia nada para un enlace directo, y evita preguntas).
+- **Distribution** → _All regions_ (no cambia nada para un enlace directo, y evita preguntas).
 
 Después: **Submit for review**.
 
@@ -401,10 +408,10 @@ el umbral de confianza, un aviso) ahora llega con la app de escritorio, por
 - **Divulgación dentro de la extensión** (política vigente desde el 2026-08-01): antes de
   «Trackear este sitio» el popup dice qué se lee y que queda en la computadora; el permiso
   del sitio, pedido por Chrome con un gesto de la persona, es el consentimiento. Si un
-  revisor pregunta: *"Before the user enables a site, the popup states what is read (the
+  revisor pregunta: _"Before the user enables a site, the popup states what is read (the
   manga name and chapter of pages opened on that site) and that it is stored only in the
   companion application on the user's computer; the user then grants the site permission
-  through Chrome's own prompt."*
+  through Chrome's own prompt."_
 - **Antes de subir**, cargar el build unpacked (`bun run install:local`) en Chrome y en Brave
   y calibrar a mano un sitio real: el arreglo de los clics del overlay se verificó con una
   reproducción del DOM de WXT en Chrome, no con la extensión cargada.
@@ -415,12 +422,12 @@ el umbral de confianza, un aviso) ahora llega con la app de escritorio, por
 
 Los motivos habituales y qué hacer:
 
-| Rechazo | Qué significa | Arreglo |
-|---|---|---|
-| *"key field not allowed in manifest"* | Subiste el zip de `bun run zip`, no el de `zip:store` | Regenerar con `zip:store` |
-| *Purple Potassium* (permisos) | Falta o no convence una justificación | Ampliar el campo del permiso señalado |
-| *Blue Argon* (MV3) | Requisitos de Manifest V3 | Poco probable acá: no hay código remoto ni `eval` |
-| Falta política de privacidad | La URL no era pública o no se abría | Verificar que el repo esté público |
+| Rechazo                               | Qué significa                                         | Arreglo                                           |
+| ------------------------------------- | ----------------------------------------------------- | ------------------------------------------------- |
+| _"key field not allowed in manifest"_ | Subiste el zip de `bun run zip`, no el de `zip:store` | Regenerar con `zip:store`                         |
+| _Purple Potassium_ (permisos)         | Falta o no convence una justificación                 | Ampliar el campo del permiso señalado             |
+| _Blue Argon_ (MV3)                    | Requisitos de Manifest V3                             | Poco probable acá: no hay código remoto ni `eval` |
+| Falta política de privacidad          | La URL no era pública o no se abría                   | Verificar que el repo esté público                |
 
 **La revisión no bloquea la entrega.** Mientras tanto, la app de escritorio instala la extensión
 en modo guiado (copia la carpeta, abre `chrome://extensions` y muestra los pasos), que es
