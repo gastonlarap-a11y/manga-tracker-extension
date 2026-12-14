@@ -101,6 +101,12 @@ function missVerdict(
         headline: "Esta página no se guarda",
         hint: "El sitio la usa para listar capítulos, no para leerlos.",
       };
+    case "error-page":
+      return {
+        tone: "quiet",
+        headline: "El sitio dice que esta página no existe",
+        hint: "Puede que haya cambiado la dirección del capítulo: buscalo en el sitio.",
+      };
     case "no-chapter-in-title":
       return {
         tone: "warm",

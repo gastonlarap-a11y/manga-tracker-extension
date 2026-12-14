@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SiteRuleDto, SiteThemeDto } from "../api/types";
 import { DEFAULT_DETECTION_CONFIG } from "./config";
 import {
@@ -125,6 +125,55 @@ describe("readPage", () => {
     );
 
     expect(reading.seriesLinkUrl).toBe("https://example.com/obra/torre/");
+  });
+
+  describe("a page the site answered with an error", () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    /** The browser's record of how the page was loaded. */
+    function loaded(url: string, responseStatus: number): void {
+      // A plain object stands in for PerformanceNavigationTiming, which the
+      // test environment does not build.
+      const entry = {
+        name: url,
+        responseStatus,
+      } as unknown as PerformanceEntry;
+      vi.spyOn(window.performance, "getEntriesByType").mockReturnValue([entry]);
+    }
+
+    it("is never recorded, even with a chapter in its address", () => {
+      madaraChapter();
+      loaded(CHAPTER_URL, 404);
+
+      expect(readPage(document, CHAPTER_URL, null).detection).toEqual({
+        detected: false,
+        reason: "error-page",
+      });
+    });
+
+    it("says nothing about a later address the page moved to by itself", () => {
+      madaraChapter();
+      loaded("https://example.com/no-existe/", 404);
+
+      expect(readPage(document, CHAPTER_URL, null).detection).toMatchObject({
+        detected: true,
+      });
+    });
+
+    it("leaves a page that loaded fine, or whose status is unknown, alone", () => {
+      madaraChapter();
+      loaded(`${CHAPTER_URL}#p3`, 200);
+      expect(readPage(document, CHAPTER_URL, null).detection).toMatchObject({
+        detected: true,
+      });
+      vi.restoreAllMocks();
+      loaded(CHAPTER_URL, 0);
+      expect(readPage(document, CHAPTER_URL, null).detection).toMatchObject({
+        detected: true,
+      });
+    });
   });
 
   it("never records a path the site's rule ignores", () => {

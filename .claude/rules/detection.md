@@ -22,6 +22,12 @@ paths:
   (catalog/home pages) is never reported — unless a site theme's reader marker is on it:
   MangaThemesia carries the chapter mid-segment (`/<slug>-capitulo-12/`), where no URL
   pattern looks.
+- **A page the site answered with an error is never a reading** (`servedAsError`, from the
+  navigation entry's `responseStatus`, only while the address is still the one loaded). A
+  chapter whose address the site changed still renders its not-found page, under the site's
+  name and with the chapter in the URL: Olympus' 404 became a card named "Olympus Scanlation".
+  For the same reason a name that is only the site's branding once cleaned ("Olympus
+  Scanlation | Lee cientos de cómics…") is skipped like the raw branding is.
 - **The heuristic is tunable from the backend, by addition only** (`utils/detection/config.ts`
   ← `GET /api/extension-config`). Words, URL patterns, section names and prefixes from the
   backend are added to the compiled ones; numbers replace theirs within bounds; anything

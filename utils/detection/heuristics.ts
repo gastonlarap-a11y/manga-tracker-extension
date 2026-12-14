@@ -23,7 +23,9 @@ export type Detection =
         | "no-chapter-in-title"
         // The site's rule names this page as one that looks like a chapter
         // and is not (a "latest chapters" listing, a preview).
-        | "ignored-path";
+        | "ignored-path"
+        // The site answered the address with an error page.
+        | "error-page";
     };
 
 type TitleSource =
@@ -168,9 +170,12 @@ function nameFor(
       (candidate) => candidate !== title && candidate.source !== "series-link",
     ),
   ];
+  // A title can be branding only once cleaned: "Olympus Scanlation | Lee
+  // cientos de cómics gratis en español." leaves the site's own name.
+  const identity = siteIdentityTokens(signals);
   for (const candidate of ordered) {
     const value = cleanMangaName(candidate.value, chapterNumber, slug, config);
-    if (value.length > 0) {
+    if (value.length > 0 && !isSiteBranding(value, identity)) {
       return { value, source: candidate.source };
     }
   }
