@@ -388,6 +388,19 @@ este documento). Cada versión nueva:
 Las dos ids siguen siendo una decisión, no una tarea pendiente: el build unpacked conserva su
 `key` y el de la tienda no la lleva.
 
+### 0.2.1 — lo que cambia en la ficha
+
+Nada. Sólo arreglos de detección, todos en el código empaquetado; se envió a revisión el
+2026-12-14 (paquete de `main` con la versión en 0.2.1).
+
+- **Permisos: los mismos que 0.2.0.** `wxt.config.ts`, de donde sale el manifest, no cambió
+  desde el paquete de 0.2.0 (`50dc00f`). Verificarlo igual:
+  `unzip -p .output/manga-tracker-extension-0.2.1-chrome.zip manifest.json`.
+- **Privacy practices, descripción y capturas:** sin cambios.
+- Lo que trae: una página que el sitio responde con error (404…) ya no se guarda como lectura,
+  un nombre que es sólo la marca del sitio se descarta, y el "Leer" delante del nombre se quita
+  también cuando el slug del sitio va con las palabras pegadas (lectorxd).
+
 ### 0.2.0 — lo que cambia en la ficha
 
 Pensada para no tener que volver a subir otra en mucho tiempo: lo que antes costaba una
