@@ -574,6 +574,42 @@ describe("cleanMangaName", () => {
     );
   });
 
+  it.each([
+    [
+      "Leer El Jugador Capítulo 510 Online | Lector XD",
+      "510",
+      "eljugador",
+      "El Jugador",
+    ],
+    [
+      "Leer Un Guardia Rebelde en Una Fantasía Medieval Capítulo 21 Online",
+      "21",
+      "unguardiarebeldeenunafantasiamedieval",
+      "Un Guardia Rebelde en Una Fantasía Medieval",
+    ],
+    [
+      "Leer ¡Capitan!¿Es este el campo de batalla? Capítulo 83 Online",
+      "83",
+      "capitanes-este-el-campo-de-batalla",
+      "¡Capitan!¿Es este el campo de batalla?",
+    ],
+  ])(
+    "strips a leading reader verb a joined slug confirms (lectorxd): %s",
+    (title, chapter, slug, name) => {
+      expect(cleanMangaName(title, chapter, slug)).toBe(name);
+    },
+  );
+
+  it("keeps the prefix when a slug in another language confirms nothing", () => {
+    expect(
+      cleanMangaName(
+        "Leer El Salvaje Oeste Marcial Capítulo 1 Online",
+        "1",
+        "wild-west-murim",
+      ),
+    ).toBe("Leer El Salvaje Oeste Marcial");
+  });
+
   it("does not strip when the slug's first token disagrees", () => {
     expect(
       cleanMangaName("Leer Solo Leveling Capítulo 12", "12", "otra-cosa"),

@@ -399,6 +399,9 @@ function titleCandidates(
 // "read-or-die", "Manga wo Yomeru…" slug "manga-wo-yomeru…") survive
 // untouched. Two passes cover the stacked case ("Leer Manga X").
 const LEADING_PREFIX_MAX_PASSES = 2;
+// Letters a joined slug must share with the name's first words to confirm it:
+// "El A…" run together is too short to tell a title from a coincidence.
+const MIN_JOINED_CONFIRMATION = 6;
 
 function stripLeadingSlugConfirmedPrefix(
   name: string,
@@ -408,10 +411,15 @@ function stripLeadingSlugConfirmedPrefix(
   if (seriesSlug === null) {
     return name;
   }
-  const slugFirstToken = normalizeTokens(seriesSlug)[0];
+  const slugTokens = normalizeTokens(seriesSlug);
+  const slugFirstToken = slugTokens[0];
   if (slugFirstToken === undefined) {
     return name;
   }
+  // Some sites join the slug's words (lectorxd: /manhwa/eljugador/), so its
+  // first token is the whole title; the slug still starts with the name's
+  // first words run together.
+  const joinedSlug = slugTokens.join("");
   let current = name;
   for (let pass = 0; pass < LEADING_PREFIX_MAX_PASSES; pass++) {
     const match = /^(\S+)\s+(\S.*)$/.exec(current);
@@ -427,7 +435,13 @@ function stripLeadingSlugConfirmedPrefix(
     ) {
       break;
     }
-    if (normalizeTokens(rest)[0] === slugFirstToken) {
+    const restTokens = normalizeTokens(rest);
+    const joinedStart = restTokens.slice(0, 2).join("");
+    if (
+      restTokens[0] === slugFirstToken ||
+      (joinedStart.length >= MIN_JOINED_CONFIRMATION &&
+        joinedSlug.startsWith(joinedStart))
+    ) {
       // Confirmed: what follows the prefix is where the slug says the real
       // name starts.
       return rest;
