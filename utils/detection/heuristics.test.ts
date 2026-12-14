@@ -297,6 +297,19 @@ describe("detectFromHeuristics", () => {
     });
   });
 
+  it("never names the manga after the site once its title is cleaned", () => {
+    const result = detectFromHeuristics(
+      signals({
+        url: "https://olympusxyz.com/series/comic-secta-de-la-montana-20261109-080421578/capitulo/131",
+        ogTitle:
+          "Olympus Scanlation | Lee cientos de cómics gratis en español.",
+        siteName: "Olympus Scanlation",
+      }),
+    );
+
+    expect(result).not.toMatchObject({ mangaName: "Olympus Scanlation" });
+  });
+
   it("detects a reader-segment chapter nested under the series path (lectorxd)", () => {
     const result = detectFromHeuristics(
       signals({
